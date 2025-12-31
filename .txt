@@ -1,0 +1,8 @@
+Step by step penggunaan
+
+1. import databse yang ada di dalam folder Projeck PRIMA-HR-BE. name file PRIMA.sql 
+2. jalan kan server yang PRIMA-HR-BE
+3. jalankan yang PRIMA-HR-FE
+   # Terdapat 2 nip antara karyawan dan manager , login kan pada PRIMA-HR-FE.
+   manager : 20251201
+   karyawan : 13917099

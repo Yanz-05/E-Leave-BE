@@ -178,38 +178,48 @@ if ($request->has('dokumen')) {
     //     return "{$prefix}{$nextIncrement}";
     // }
 
+    // public function generateNip(): string
+    // {
+    //     $prefix = now()->format('Ym'); // contoh: 202406
+
+    //     // Ambil nip terakhir yang sesuai prefix, urutkan dari terbesar
+    //     $lastNip = Karyawan::where('nip', 'like', "{$prefix}%")
+    //         ->orderByRaw('CAST(RIGHT(nip, 3) AS UNSIGNED) DESC')
+    //         ->value('nip');
+
+    //     if ($lastNip) {
+    //         $lastIncrement = (int) substr($lastNip, -2);
+    //         $nextIncrement = str_pad($lastIncrement + 1, 2, '0', STR_PAD_LEFT);
+    //     } else {
+    //         $nextIncrement = '01';
+    //     }
+
+    //     return "{$prefix}{$nextIncrement}";
+    // }
+
+    // public function save()
+    // {
+    //     $this->validate([
+    //         'nip' => 'required|unique:karyawans,nip',
+    //     ]);
+
+    //     Karyawan::create([
+    //         'nip' => $this->nip,
+    //     ]);
+
+    //     session()->flash('success', 'Karyawan berhasil ditambahkan!');
+    //     $this->reset(['generateNip', 'nip']);
+    // }
     public function generateNip(): string
-    {
-        $prefix = now()->format('Ym'); // contoh: 202406
+{
+    do {
+        // generate angka random 8 digit
+        $nip = (string) random_int(10000000, 99999999);
+    } while (Karyawan::where('nip', $nip)->exists());
 
-        // Ambil nip terakhir yang sesuai prefix, urutkan dari terbesar
-        $lastNip = Karyawan::where('nip', 'like', "{$prefix}%")
-            ->orderByRaw('CAST(RIGHT(nip, 3) AS UNSIGNED) DESC')
-            ->value('nip');
+    return $nip;
+}
 
-        if ($lastNip) {
-            $lastIncrement = (int) substr($lastNip, -2);
-            $nextIncrement = str_pad($lastIncrement + 1, 2, '0', STR_PAD_LEFT);
-        } else {
-            $nextIncrement = '01';
-        }
-
-        return "{$prefix}{$nextIncrement}";
-    }
-
-    public function save()
-    {
-        $this->validate([
-            'nip' => 'required|unique:karyawans,nip',
-        ]);
-
-        Karyawan::create([
-            'nip' => $this->nip,
-        ]);
-
-        session()->flash('success', 'Karyawan berhasil ditambahkan!');
-        $this->reset(['generateNip', 'nip']);
-    }
 
 
 
